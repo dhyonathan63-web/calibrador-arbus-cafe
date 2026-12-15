@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c2e19"/>
+      <stop offset="100%" stop-color="#1b5e35"/>
+    </linearGradient>
+    <linearGradient id="drop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe066"/>
+      <stop offset="100%" stop-color="#f59f00"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Spray fan arcs -->
+  <path d="M126 198 Q256 108 386 198" fill="none" stroke="#8ce99a" stroke-width="14" stroke-linecap="round" stroke-dasharray="14 20" opacity="0.85"/>
+  <path d="M168 232 Q256 170 344 232" fill="none" stroke="#b7e4c7" stroke-width="12" stroke-linecap="round" stroke-dasharray="10 16" opacity="0.9"/>
+  <!-- Coffee leaf / canopy silhouette -->
+  <path d="M256 150 C328 190 364 268 342 342 C320 404 256 426 256 426 C256 426 192 404 170 342 C148 268 184 190 256 150 Z" fill="#25a244" opacity="0.28"/>
+  <!-- Main calibration droplet -->
+  <path d="M256 116 C256 116 164 232 164 304 C164 358 205 400 256 400 C307 400 348 358 348 304 C348 232 256 116 256 116 Z" fill="url(#drop)"/>
+  <!-- Graduated beaker / calibration ticks inside droplet -->
+  <line x1="224" y1="264" x2="288" y2="264" stroke="#0c2e19" stroke-width="11" stroke-linecap="round"/>
+  <line x1="234" y1="298" x2="278" y2="298" stroke="#0c2e19" stroke-width="11" stroke-linecap="round"/>
+  <line x1="224" y1="332" x2="288" y2="332" stroke="#0c2e19" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="256" cy="222" r="10" fill="#0c2e19"/>
+</svg>

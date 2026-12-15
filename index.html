@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#144527" />
+  <meta name="description" content="Calibrador de pulverizador turboatomizador Arbus para cafeicultura. Funciona 100% offline no campo." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Arbus Café" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Calibrador Arbus Café</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- CABEÇALHO COMPACTO -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-head">
+        <div class="brand-wrap">
+          <img src="./icons/icon.svg" alt="" class="brand-logo" width="34" height="34" />
+          <div>
+            <h1 class="brand-title">Calibrador Arbus Café</h1>
+            <div class="brand-sub" id="topSub">1 passada completa = 3,5 m (1,75 m/lado) • 20 bicos ativos</div>
+          </div>
+        </div>
+        <div class="head-right">
+          <button type="button" class="btn-install" id="btnInstall">⬇ Instalar</button>
+          <span class="offline-pill" id="offlinePill" title="Status de funcionamento offline">
+            <span class="offline-dot"></span>
+            <span id="offlinePillText">100% Offline</span>
+          </span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn-top btn-wa" id="btnWhatsApp" type="button">WhatsApp</button>
+        <button class="btn-top btn-print" id="btnPrint" type="button">Imprimir A4</button>
+        <button class="btn-top btn-profiles" id="btnProfiles" type="button">Perfis</button>
+        <button class="btn-top btn-reset" id="btnReset" type="button">Resetar</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- DICA DE INSTALAÇÃO PARA IPHONE / SAFARI -->
+  <div class="ios-banner" id="iosBanner" role="note">
+    <div class="ios-banner-inner">
+      <span><strong>Usar offline no iPhone:</strong> toque em <em>Compartilhar</em> e depois em <em>Adicionar à Tela de Início</em>.</span>
+      <button type="button" id="btnCloseIosBanner" aria-label="Fechar aviso">×</button>
+    </div>
+  </div>
+
+  <!-- FAIXA FIXA DA REGRA DA PASSADA -->
+  <div class="rule-strip">
+    <div class="rule-strip-inner">
+      <span id="ruleText" class="tabular">1 passada = <strong>3,5 m</strong> (1,75 m/lado) • 50 m = <strong>175 m²</strong> (0,0175 ha)</span>
+      <span class="rule-badge tabular" id="ruleBadge">2 LADOS • 400 L/HA • 2.000 L</span>
+    </div>
+  </div>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="container">
+
+    <!-- PAINEL HERO SEMPRE VISÍVEL NO TOPO -->
+    <section class="hero-panel">
+      <div class="hero-header">
+        <div class="hero-title-row">
+          <h2 class="hero-title" id="heroTitle">QUANTO COLETAR EM 23 SEGUNDOS (50 M)</h2>
+          <span class="hero-meta tabular" id="heroMeta">400 L/ha • Rua 3,5 m</span>
+        </div>
+        <div class="mode-switch">
+          <button class="mode-btn active" id="modeTimeBtn" type="button">Coleta em 23 s (50 m)</button>
+          <button class="mode-btn" id="modeMinBtn" type="button">Coleta em 60 s (1 min)</button>
+        </div>
+      </div>
+
+      <div class="hero-body">
+        <div class="collect-grid">
+          <!-- Card 1: Por Bico -->
+          <div class="collect-card primary">
+            <div class="cc-label">Por Bico (Pontas Iguais)</div>
+            <div class="cc-value-row tabular">
+              <span class="cc-big" id="resBicoVal">350</span>
+              <span class="cc-unit" id="resBicoUnit">mL</span>
+              <span class="time-pill" id="resTimePill1">em 23 s</span>
+            </div>
+            <div class="cc-tol tabular" id="resBicoTol">Tolerância ±5%: 333–368 mL</div>
+            <div class="cc-sub tabular" id="resBicoAlt">Em 1 min: 0,913 L/min (913 mL/min)</div>
+          </div>
+
+          <!-- Card 2: Por Lado -->
+          <div class="collect-card">
+            <div class="cc-label" id="resLadoLabel">Por Lado (10 Bicos)</div>
+            <div class="cc-value-row tabular">
+              <span class="cc-big" id="resLadoVal">3,50</span>
+              <span class="cc-unit" id="resLadoUnit">L</span>
+              <span class="time-pill" id="resTimePill2">em 23 s</span>
+            </div>
+            <div class="cc-sub tabular" id="resLadoMl"><strong>3.500 mL</strong> por lado</div>
+            <div class="cc-sub tabular" id="resLadoAlt">Em 1 min: 9,13 L/min por lado</div>
+          </div>
+
+          <!-- Card 3: Total Máquina -->
+          <div class="collect-card">
+            <div class="cc-label" id="resTotalLabel">Total Máquina (20 Bicos)</div>
+            <div class="cc-value-row tabular">
+              <span class="cc-big" id="resTotalVal">7,00</span>
+              <span class="cc-unit" id="resTotalUnit">L</span>
+              <span class="time-pill" id="resTimePill3">em 23 s</span>
+            </div>
+            <div class="cc-sub tabular" id="resTotalMl"><strong>7.000 mL</strong> no total</div>
+            <div class="cc-sub tabular" id="resTotalAlt">Em 1 min: 18,26 L/min total</div>
+          </div>
+        </div>
+
+        <div class="canopy-tip" id="canopyTip">
+          <strong>Pontas diferentes na copa?</strong> A soma dos 10 bicos de cada lado precisa fechar em <strong>3,50 L (3.500 mL) em 23 s</strong>.
+        </div>
+
+        <!-- 4 Mini-cards do Rendimento do Trator -->
+        <div class="mini-grid">
+          <div class="mini-card">
+            <div class="mini-label">Rendimento / Tanque</div>
+            <div class="mini-val tabular" id="mTanqueHa">5,00 ha</div>
+            <div class="mini-sub tabular" id="mTanqueM">14.286 m • 71,4 ruas</div>
+          </div>
+          <div class="mini-card speed-card high" id="speedCard">
+            <div class="mini-label">Velocidade Real</div>
+            <div class="mini-val tabular" id="mVel">7,83 km/h</div>
+            <div class="mini-sub" id="mVelStatus">Alta p/ café (ideal 4,5–6,5)</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-label">Tempo Pulverizando</div>
+            <div class="mini-val tabular" id="mTempoTanque">1h 50min</div>
+            <div class="mini-sub">contínuos por tanque</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-label">Rendimento Efetivo</div>
+            <div class="mini-val tabular" id="mHaHora">2,14 ha/h</div>
+            <div class="mini-sub tabular" id="mHaHoraSub">teórico 2,74 ha/h (78%)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 1: CALIBRAÇÃO                                                   -->
+    <!-- =================================================================== -->
+    <section class="tab-panel active" id="tab-cal">
+      <div class="alert-box high" id="speedBanner"></div>
+
+      <div class="card">
+        <h3 class="card-title">Regulagem Principal (Vazão e Tanque)</h3>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="inVazao">Vazão Alvo (Calda)</label>
+            <div class="num-wrap">
+              <input type="number" id="inVazao" min="50" max="1500" step="10" value="400" class="tabular" />
+              <span>L/ha</span>
+            </div>
+          </div>
+          <input type="range" id="slVazao" min="150" max="800" step="10" value="400" aria-label="Slider Vazão" />
+          <div class="chips" id="chipsVazao">
+            <button type="button" class="chip" data-val="200">200</button>
+            <button type="button" class="chip" data-val="250">250</button>
+            <button type="button" class="chip" data-val="300">300</button>
+            <button type="button" class="chip" data-val="350">350</button>
+            <button type="button" class="chip active" data-val="400">400</button>
+            <button type="button" class="chip" data-val="450">450</button>
+            <button type="button" class="chip" data-val="500">500</button>
+            <button type="button" class="chip" data-val="600">600</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="inTanque">Capacidade do Tanque (Arbus)</label>
+            <div class="num-wrap">
+              <input type="number" id="inTanque" min="100" max="6000" step="50" value="2000" class="tabular" />
+              <span>L</span>
+            </div>
+          </div>
+          <input type="range" id="slTanque" min="400" max="4000" step="100" value="2000" aria-label="Slider Tanque" />
+          <div class="chips" id="chipsTanque">
+            <button type="button" class="chip" data-val="400">400 L</button>
+            <button type="button" class="chip" data-val="600">600 L</button>
+            <button type="button" class="chip" data-val="1000">1.000 L</button>
+            <button type="button" class="chip" data-val="1500">1.500 L</button>
+            <button type="button" class="chip active" data-val="2000">2.000 L</button>
+            <button type="button" class="chip" data-val="3000">3.000 L</button>
+            <button type="button" class="chip" data-val="4000">4.000 L</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="inRua">Largura da Rua (1 Passada Completa)</label>
+            <div class="num-wrap">
+              <input type="number" id="inRua" min="1.5" max="6" step="0.1" value="3.5" class="tabular" />
+              <span>m</span>
+            </div>
+          </div>
+          <div class="chips" id="chipsRua">
+            <button type="button" class="chip" data-val="3.0">3,0 m</button>
+            <button type="button" class="chip active" data-val="3.5">3,5 m</button>
+            <button type="button" class="chip" data-val="3.8">3,8 m</button>
+            <button type="button" class="chip" data-val="4.0">4,0 m</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="small-label">Lados Abertos na Aplicação</span>
+          <div class="seg">
+            <button type="button" id="btnLados2" class="active">2 Lados (Rua inteira)</button>
+            <button type="button" id="btnLados1">1 Lado (Bordadura / ½ rua)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Bicos, Distância e Cronômetro de Campo</h3>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div>
+            <label class="small-label" for="inBicosLado">Bicos por Lado</label>
+            <input type="number" class="input-box tabular" id="inBicosLado" min="1" max="24" step="1" value="10" />
+          </div>
+          <div>
+            <label class="small-label" for="inDist">Distância Medida (m)</label>
+            <input type="number" class="input-box tabular" id="inDist" min="10" max="200" step="5" value="50" />
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div>
+            <label class="small-label" for="inTempo">Tempo Percorrido (s)</label>
+            <input type="number" class="input-box tabular" id="inTempo" min="5" max="180" step="0.5" value="23" />
+          </div>
+          <div>
+            <label class="small-label" for="inCompRua">Comprimento da Rua (m)</label>
+            <input type="number" class="input-box tabular" id="inCompRua" min="20" max="2000" step="10" value="200" />
+          </div>
+        </div>
+        <div>
+          <div class="field-head">
+            <label for="inEfic">Eficiência Operacional (manobras/abastecimento)</label>
+            <div class="num-wrap">
+              <input type="number" id="inEfic" min="40" max="100" step="1" value="78" class="tabular" />
+              <span>%</span>
+            </div>
+          </div>
+          <input type="range" id="slEfic" min="50" max="95" step="1" value="78" aria-label="Slider Eficiência" />
+        </div>
+
+        <div class="stopwatch-box">
+          <div style="font-size:12px;font-weight:800;color:var(--green-900);">CRONÔMETRO DE CAMPO (MARQUE OS <span id="swDistLbl">50</span> m)</div>
+          <div class="sw-display tabular" id="swDisplay">00.0 s</div>
+          <div class="sw-btns">
+            <button type="button" class="btn btn-primary" id="swStartStop">Iniciar</button>
+            <button type="button" class="btn btn-secondary" id="swReset">Zerar</button>
+            <button type="button" class="btn btn-amber" id="swApply">Usar Tempo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Sugestão de Pontas (Cone Vazio)</h3>
+        <p class="card-desc" id="nozzleDesc">Pressão estimada para entregar 350 mL em 23 s (0,913 L/min) por bico. Faixa verde = ideal para Arbus (100–220 PSI).</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ponta</th>
+                <th>Pressão (PSI)</th>
+                <th>Bar</th>
+                <th id="thNozCol">Coleta 23 s</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="nozzleTableBody" class="tabular"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 2: PROVETA                                                      -->
+    <!-- =================================================================== -->
+    <section class="tab-panel" id="tab-prov">
+      <div class="card">
+        <h3 class="card-title">Conferência Real na Proveta</h3>
+        <p class="card-desc" id="provDesc">Meça com água limpa durante <strong>23 segundos</strong> na rotação de trabalho e lance o valor abaixo para ver a vazão real.</p>
+
+        <div class="seg" style="margin-bottom:12px;">
+          <button type="button" id="provModeFast" class="active">Modo Rápido (Média/Lado)</button>
+          <button type="button" id="provModeEach">Bico a Bico (1 a 10)</button>
+        </div>
+
+        <!-- Modo Rápido -->
+        <div id="provFastWrap">
+          <div class="grid-2" style="margin-bottom:10px;">
+            <div>
+              <label class="small-label" for="provType">O que você mediu?</label>
+              <select class="input-box" id="provType">
+                <option value="bico">Média de 1 bico (mL)</option>
+                <option value="lado">Soma de 1 lado (mL)</option>
+              </select>
+            </div>
+            <div>
+              <label class="small-label" for="provVal" id="provValLabel">Coleta medida em 23 s (mL)</label>
+              <input type="number" class="input-box tabular" id="provVal" min="0" step="5" value="350" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Modo Bico a Bico -->
+        <div id="provEachWrap" style="display:none;">
+          <div style="display:flex;gap:7px;margin-bottom:10px;">
+            <button type="button" class="btn btn-secondary" style="flex:1;padding:8px;" id="btnFillTarget">Preencher Meta</button>
+            <button type="button" class="btn btn-secondary" style="flex:1;padding:8px;" id="btnClearBicos">Limpar</button>
+          </div>
+          <div id="bicosList"></div>
+        </div>
+
+        <div style="margin-top:14px;border-top:1px solid var(--border);padding-top:12px;">
+          <div class="mini-grid" style="margin-top:0;">
+            <div class="mini-card">
+              <div class="mini-label">Vazão Real</div>
+              <div class="mini-val tabular" id="provRealLha">400 L/ha</div>
+              <div class="mini-sub tabular" id="provMetaCmp">Meta: 400 L/ha</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-label">Desvio</div>
+              <div class="mini-val tabular" id="provDesvio">0,0%</div>
+              <div class="mini-sub" id="provStatusTxt">Dentro da faixa (±5%)</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-label">Tanque Real</div>
+              <div class="mini-val tabular" id="provTanqueReal">5,00 ha</div>
+              <div class="mini-sub">rendimento efetivo</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-label">Ação Sugerida</div>
+              <div class="mini-val" style="font-size:14px;" id="provAcao">Manter regulagem</div>
+              <div class="mini-sub" id="provAcaoSub">Calibração precisa</div>
+            </div>
+          </div>
+
+          <div class="dev-bar-wrap" title="Faixa ideal ±5%">
+            <div class="dev-zone"></div>
+            <div class="dev-marker" id="devMarker" style="left:50%;"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);font-weight:700;">
+            <span>-20% (Falta calda)</span>
+            <span>Ideal (±5%)</span>
+            <span>+20% (Excesso)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 3: CALDA & TALHÃO                                               -->
+    <!-- =================================================================== -->
+    <section class="tab-panel" id="tab-calda">
+      <div class="card">
+        <h3 class="card-title">Planejamento do Talhão</h3>
+        <div class="field">
+          <div class="field-head">
+            <label for="inArea">Área do Talhão</label>
+            <div class="num-wrap">
+              <input type="number" id="inArea" min="0.1" max="5000" step="0.5" value="15" class="tabular" />
+              <span>ha</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mini-grid" style="margin-top:6px;">
+          <div class="mini-card">
+            <div class="mini-label">Calda Total</div>
+            <div class="mini-val tabular" id="cTotalL">6.000 L</div>
+            <div class="mini-sub tabular" id="cAreaSub">para 15,0 ha</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-label">Tanques Cheios</div>
+            <div class="mini-val tabular" id="cCheios">3</div>
+            <div class="mini-sub tabular" id="cCheiosHa">5,00 ha cada</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-label">Arremate (Parcial)</div>
+            <div class="mini-val tabular" id="cParcialL">0 L</div>
+            <div class="mini-sub tabular" id="cParcialHa">0,00 ha restante</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-label">Tempo Estimado</div>
+            <div class="mini-val tabular" id="cTempoTotal">7h 00min</div>
+            <div class="mini-sub">com eficiência</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Receita de Calda (Defensivos e Foliares)</h3>
+        <p class="card-desc">Multiplica automaticamente a dose/ha por 1 tanque cheio, pelo arremate parcial e pelo total do talhão.</p>
+
+        <div id="prodList"></div>
+
+        <div style="border-top:1px solid var(--border);padding-top:12px;margin-top:12px;">
+          <div style="font-size:13px;font-weight:800;margin-bottom:8px;" id="prodFormTitle">Adicionar Produto</div>
+          <div style="margin-bottom:8px;">
+            <input type="text" class="input-box" id="inProdNome" placeholder="Nome do produto (ex: Fungicida, Cobre, Boro)" />
+          </div>
+          <div class="grid-2" style="margin-bottom:8px;">
+            <div>
+              <label class="small-label" for="inProdDose">Dose por hectare</label>
+              <input type="number" class="input-box tabular" id="inProdDose" min="0" step="0.01" placeholder="Ex: 0.5" />
+            </div>
+            <div>
+              <label class="small-label" for="inProdUnit">Unidade</label>
+              <select class="input-box" id="inProdUnit">
+                <option value="L/ha">L/ha</option>
+                <option value="mL/ha">mL/ha</option>
+                <option value="kg/ha">kg/ha</option>
+                <option value="g/ha">g/ha</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex;gap:7px;">
+            <button type="button" class="btn btn-primary" style="flex:1;" id="btnSaveProd">Adicionar à Receita</button>
+            <button type="button" class="btn btn-secondary" style="display:none;" id="btnCancelEdit">Cancelar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 4: COPA & TABELAS                                               -->
+    <!-- =================================================================== -->
+    <section class="tab-panel" id="tab-copa">
+      <div class="card">
+        <h3 class="card-title">Distribuição na Copa do Café</h3>
+        <p class="card-desc" id="copaDesc">Divide os 3,50 L de cada lado em 23 s entre topo, meio e saia conforme o volume de folhas.</p>
+
+        <div class="chips" style="margin-bottom:12px;" id="copaPresets">
+          <button type="button" class="chip active" data-p="40,35,25">40 / 35 / 25% (Padrão)</button>
+          <button type="button" class="chip" data-p="45,35,20">45 / 35 / 20% (Copa Alta)</button>
+          <button type="button" class="chip" data-p="33,34,33">Uniforme (Iguais)</button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;margin-bottom:12px;">
+          <svg viewBox="0 0 110 155" style="width:100%;max-width:110px;background:#f4faf6;border-radius:12px;border:1px solid var(--border);" aria-label="Diagrama da copa do café">
+            <rect x="49" y="122" width="12" height="24" rx="3" fill="#6b4423" />
+            <ellipse cx="55" cy="40" rx="30" ry="24" fill="#1b5e35" />
+            <ellipse cx="55" cy="76" rx="38" ry="25" fill="#227743" />
+            <ellipse cx="55" cy="110" rx="44" ry="22" fill="#2e9453" />
+            <text x="55" y="43" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800" id="svgTop">40%</text>
+            <text x="55" y="79" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800" id="svgMid">35%</text>
+            <text x="55" y="113" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800" id="svgBot">25%</text>
+          </svg>
+
+          <div style="display:grid;gap:7px;">
+            <div class="grid-2">
+              <div>
+                <label class="small-label" for="cPctTop">Topo (%)</label>
+                <input type="number" class="input-box tabular" id="cPctTop" value="40" min="0" max="100" />
+              </div>
+              <div>
+                <label class="small-label" for="cBTop">Bicos Topo</label>
+                <input type="number" class="input-box tabular" id="cBTop" value="4" min="0" max="20" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label class="small-label" for="cPctMid">Meio (%)</label>
+                <input type="number" class="input-box tabular" id="cPctMid" value="35" min="0" max="100" />
+              </div>
+              <div>
+                <label class="small-label" for="cBMid">Bicos Meio</label>
+                <input type="number" class="input-box tabular" id="cBMid" value="3" min="0" max="20" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label class="small-label" for="cPctBot">Saia (%)</label>
+                <input type="number" class="input-box tabular" id="cPctBot" value="25" min="0" max="100" />
+              </div>
+              <div>
+                <label class="small-label" for="cBBot">Bicos Saia</label>
+                <input type="number" class="input-box tabular" id="cBBot" value="3" min="0" max="20" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="copaWarn" style="display:none;margin-bottom:10px;" class="alert-box high"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Terço</th>
+                <th>Bicos</th>
+                <th id="thCopaBico">Por Bico (23 s)</th>
+                <th id="thCopaTotal">Terço (23 s)</th>
+                <th>L/min / bico</th>
+              </tr>
+            </thead>
+            <tbody id="copaTableBody" class="tabular"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Tabela Rápida de Vazões</h3>
+        <p class="card-desc" id="tabVazaoDesc">Mantendo rua de 3,5 m, tanque de 2.000 L e 50 m em 23 s.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Vazão</th>
+                <th id="thTvBico">Bico (23 s)</th>
+                <th id="thTvLado">Lado (23 s)</th>
+                <th>L/min bico</th>
+                <th>ha/tanque</th>
+              </tr>
+            </thead>
+            <tbody id="tabVazaoBody" class="tabular"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Comparativo de Marchas / Velocidades</h3>
+        <p class="card-desc" id="tabVelDesc">A coleta em mL nos 50 m continua igual (350 mL/bico) — só muda o tempo cronometrado e a vazão/pressão da ponta.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Velocidade</th>
+                <th id="thVelTempo">Tempo 50 m</th>
+                <th>L/min bico</th>
+                <th>ha/h efetivo</th>
+                <th>Café</th>
+              </tr>
+            </thead>
+            <tbody id="tabVelBody" class="tabular"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DE INSTALAÇÃO DO APP (PC, ANDROID, IPHONE) -->
+  <div class="modal-backdrop" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="installModalTitle">Instalar Calibrador Arbus Café</h3>
+        <button type="button" class="btn-close" id="btnCloseInstall" aria-label="Fechar">×</button>
+      </div>
+      <div id="installModalBody"></div>
+      <button type="button" class="btn btn-primary" id="btnNativeInstallModal" style="width:100%;margin-top:8px;display:none;">Instalar Agora</button>
+    </div>
+  </div>
+
+  <!-- MODAL DE PERFIS SALVOS OFFLINE -->
+  <div class="modal-backdrop" id="profilesModal" role="dialog" aria-modal="true" aria-labelledby="profilesModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="profilesModalTitle">Perfis Salvos (Offline)</h3>
+        <button type="button" class="btn-close" id="btnCloseProfiles" aria-label="Fechar">×</button>
+      </div>
+      <p class="card-desc" style="margin-top:0;">Salve regulagens por talhão, fazenda ou máquina para trocar rapidamente no campo sem internet.</p>
+
+      <div class="profile-save-row">
+        <input type="text" class="input-box" id="inProfileName" placeholder="Ex: Talhão 02 - Arbus 2000L" />
+        <button type="button" class="btn btn-primary" id="btnSaveProfile" style="white-space:nowrap;">Salvar Atual</button>
+      </div>
+
+      <div id="profilesList"></div>
+
+      <div class="backup-bar">
+        <button type="button" class="btn btn-secondary" id="btnExportBackup">Exportar Backup (.json)</button>
+        <button type="button" class="btn btn-secondary" id="btnImportBackup">Importar Backup</button>
+        <input type="file" id="inImportFile" accept="application/json,.json" style="display:none;" />
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVEGAÇÃO INFERIOR FIXA -->
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <button type="button" class="nav-btn active" data-tab="cal">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+      <span>Calibração</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="prov">
+      <svg viewBox="0 0 24 24"><path d="M9 3h6"></path><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"></path><path d="M7.5 15h9"></path></svg>
+      <span>Proveta</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="calda">
+      <svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+      <span>Calda</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="copa">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M3 15h18"></path><path d="M9 3v18"></path></svg>
+      <span>Copa/Tab.</span>
+    </button>
+  </nav>
+
+  <!-- FICHA DE IMPRESSÃO A4 -->
+  <section id="printSheet"></section>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" aria-live="polite">Copiado!</div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
